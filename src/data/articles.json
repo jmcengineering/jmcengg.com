@@ -3,12 +3,12 @@
   "articles": [
     {
       "slug": "aluminium-spiked-in-london-indian-mills-didnt-follow-it-down",
-      "title": "Aluminium Spiked in London. Indian Mills Didn't Follow It Down",
-      "description": "A November supply squeeze pushed LME aluminium sharply up, then down — but Indian premiums barely moved.",
+      "title": "Aluminium Fell in London. Indian Spot Premiums Went the Other Way",
+      "description": "A November squeeze pushed LME aluminium up then sharply down, yet Indian spot premiums widened from ₹3–4 to ₹14–15 a kilogram.",
       "category": "Materials",
       "date": "2026-12-01",
       "updated": "2026-12-01",
-      "status": "draft"
+      "status": "published"
     },
     {
       "slug": "tungsten-carbide-is-turning-upward-again-three-weeks-in",
@@ -17,7 +17,7 @@
       "category": "Materials",
       "date": "2026-11-15",
       "updated": "2026-11-15",
-      "status": "draft"
+      "status": "published"
     },
     {
       "slug": "copper-hit-record-highs-in-september-tooling-feels-it-too",

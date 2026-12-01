@@ -5,7 +5,7 @@ category: "Materials"
 date: 2026-11-15
 updated: 2026-11-15
 author: "JMC Engineering"
-status: draft
+status: published
 ---
 
 ## What actually moved

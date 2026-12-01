@@ -1,11 +1,11 @@
 ---
-title: "Aluminium Spiked in London. Indian Mills Didn't Follow It Down"
-description: "A November supply squeeze pushed LME aluminium sharply up, then down — but Indian premiums barely moved."
+title: "Aluminium Fell in London. Indian Spot Premiums Went the Other Way"
+description: "A November squeeze pushed LME aluminium up then sharply down, yet Indian spot premiums widened from ₹3–4 to ₹14–15 a kilogram."
 category: "Materials"
 date: 2026-12-01
 updated: 2026-12-01
 author: "JMC Engineering"
-status: draft
+status: published
 ---
 
 ## What actually happened in London
@@ -14,11 +14,11 @@ On 16 November, cash aluminium on the London Metal Exchange jumped about 5.7% to
 
 The exchange responded the way exchanges do when a squeeze gets uncomfortable: it tightened lending rules and approved a new Indonesian brand, PT Hua Chin Aluminum, for delivery against LME contracts, with warrants available from 2 December — adding a fresh pool of deliverable metal to a market that had run short of it. Within the week, the cash-to-three-month spread narrowed sharply.
 
-Once that relief arrived, the three-month price gave back its gains and then some. It fell from US$3,064 to US$2,831.50 a tonne between 11 and 20 November, dropped a further 6.2% week-on-week to US$2,834 by 23 November, and touched US$2,775 on 25 November — a level 24% below the May peak and the lowest since November 2025. A firmer dollar, US rate expectations and soft Chinese data all added downward pressure on top of the supply fix.
+Once that relief arrived, the three-month price gave back its gains and then some. It fell from US$3,064 to US$2,831.50 a tonne between 11 and 20 November — down about 6% in nine days, and roughly 6% lower week-on-week — then steadied near US$2,834 on 23 November before touching US$2,775 on 25 November, a level 24% below the May peak and the lowest since November 2025. A firmer dollar, US rate expectations and soft Chinese data all added downward pressure on top of the supply fix.
 
 ## The part that matters more if you're buying in India
 
-Here is the detail a tooling or sheet-metal buyer in South India should actually sit with: the Indian physical market did not track the London slide. National Aluminium Company (NALCO) did cut its domestic P1020 price by ₹7,700 a tonne (2.2%) to ₹339,600 on 20 November. But by 27 November, BigMint's assessment of P1020 ingot in Delhi NCR was still sitting at ₹325,000 a tonne, unchanged week-on-week, even as both LME and MCX benchmarks kept falling. Domestic spot premiums over MCX widened from roughly ₹3–4 a kilogram to ₹14–15 a kilogram over the same period — physical tightness and steady demand were doing the opposite of what the index chart suggested.
+Here is the detail a tooling or sheet-metal buyer in South India should actually sit with. The Indian producer price did follow London down, twice: National Aluminium Company (NALCO) cut its domestic P1020 price by ₹7,700 a tonne (2.2%) to ₹339,600 on 20 November, then again by ₹13,700 a tonne (4%) to ₹325,900 on 28 November. What did not follow was the spot market. By 27 November, BigMint's assessment of P1020 ingot in Delhi NCR was still sitting at ₹325,000 a tonne, unchanged week-on-week, even as both LME and MCX benchmarks kept falling. Domestic spot premiums over MCX widened from roughly ₹3–4 a kilogram to ₹14–15 a kilogram over the same period — physical tightness and steady demand were doing the opposite of what the index chart suggested.
 
 | Date (2026) | LME price | Indian domestic (P1020, Delhi NCR) |
 |---|---|---|
@@ -29,6 +29,7 @@ Here is the detail a tooling or sheet-metal buyer in South India should actually
 | 23 Nov | Three-month US$2,834/t (−6.2% w-o-w) | — |
 | 25 Nov | Three-month US$2,775/t (24% below May peak) | — |
 | 27 Nov | Three-month ~US$2,820.50/t | BigMint P1020 ingot unchanged at ₹325,000/t |
+| 28 Nov | — | NALCO cuts again to ₹325,900/t (−4%) |
 
 The lesson isn't that one number is "right" and the other "wrong." It's that the LME print is a benchmark, and the price you actually pay for a billet or a plate landed in Chennai or Bengaluru runs on its own premium, set by local scarcity, import routes and who's holding stock. A procurement team that reads "aluminium is falling" off a headline and assumes their next purchase order will be cheaper is working off the wrong number.
 
