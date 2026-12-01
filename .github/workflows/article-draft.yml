@@ -14,11 +14,17 @@ name: Draft an article
 # The job needs one secret: ANTHROPIC_API_KEY, in Settings → Secrets and
 # variables → Actions. Without it the job stops immediately and says so.
 #
-# Two things worth knowing about GitHub's scheduler: runs can be delayed by
-# tens of minutes when GitHub is busy, and a scheduled workflow is disabled
-# automatically after 60 days with no commits to the repository. Neither
-# matters much for a fortnightly job, but a silently missing draft is usually
-# one of the two.
+# Three things worth knowing about GitHub's scheduler. Runs are often late —
+# every run of this job so far started four to eight hours after 04:00, not
+# tens of minutes. A scheduled workflow is disabled automatically after 60
+# days with no commits to the repository. And GitHub drops scheduled runs
+# outright when it is busy: the run due at 04:00 on 1 December 2026 had still
+# not appeared twelve hours later, with the workflow enabled and no run in the
+# Actions tab to look at. If a draft is missing, check whether a run exists at
+# all before assuming one failed.
+#
+# When a run does fail, the alert job at the bottom files an issue. It was
+# added after three consecutive failures went unnoticed for six weeks.
 
 on:
   schedule:
@@ -132,3 +138,53 @@ jobs:
       pull-requests: write
     uses: ./.github/workflows/azure-swa.yml
     secrets: inherit
+
+  # Between 1 October and 1 November 2026 this job failed three times in a row
+  # and nobody found out for six weeks. Every failure was the same thing — the
+  # Anthropic account had run out of credit — and every one of them was sitting
+  # in a run log that nobody had a reason to open. A fortnightly job is exactly
+  # the kind that dies quietly: there is no missing page to notice, because a
+  # draft was never a public page in the first place.
+  #
+  # So a failure now files an issue, which GitHub emails to the repository
+  # owner. It comments on the open one instead of filing a second, so a long
+  # outage is one thread rather than a pile.
+  alert:
+    name: Say so if it failed
+    needs: [draft, deploy]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: File or update the failure issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: The fortnightly drafting job failed
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          BODY=$(cat <<EOF
+          The drafting job failed on $(date -u '+%-d %B %Y'), so there is no new draft this fortnight.
+
+          **Run log:** $RUN_URL
+
+          The most common cause by far is the Anthropic API credit balance running
+          out. Check Plans & Billing at <https://console.anthropic.com>, top it up,
+          then start the job again from the Actions tab: *Draft an article* →
+          *Run workflow*.
+
+          Nothing on the live site is affected. A failed run writes no draft and
+          pushes nothing, so the site is exactly as it was.
+
+          Close this issue once a draft has come through.
+          EOF
+          )
+          NUM=$(gh api "repos/${GITHUB_REPOSITORY}/issues?state=open&per_page=100" \
+            --jq '.[] | select(.title == env.TITLE) | .number' | head -1)
+          if [ -n "$NUM" ]; then
+            gh api "repos/${GITHUB_REPOSITORY}/issues/${NUM}/comments" -f body="$BODY" --silent
+            echo "Commented on the open issue #${NUM}."
+          else
+            NEW=$(gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="$TITLE" -f body="$BODY" --jq '.number')
+            echo "Filed issue #${NEW}."
+          fi

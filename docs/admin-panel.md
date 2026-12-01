@@ -324,12 +324,17 @@ the fortnight where something happened and you do not want to wait.
 
 ### When a draft does not appear
 
+A failed run now **files a GitHub issue**, which GitHub emails to the
+repository owner. Check your inbox and the Issues tab first; the table below
+is for the case where there is no issue either.
+
 | What happened | Why |
 |---|---|
-| Nothing at all, and no failed run | GitHub disables scheduled workflows after **60 days with no commits** to the repository. Push anything and re-enable it under Actions |
-| The run is late | GitHub's scheduler is delayed under load. Tens of minutes is normal |
+| The run failed after researching, and the log says *credit balance is too low* | **The most common cause by far.** The Anthropic account is out of credit. Top it up at [console.anthropic.com](https://console.anthropic.com) → Plans & Billing, then run the job by hand. Three runs failed this way between 1 October and 1 November 2026 |
+| Nothing at all, and no run in the Actions tab | GitHub drops or heavily delays scheduled runs when it is busy, with no log and no notification. On 1 December 2026 the 04:00 run had still not appeared twelve hours later. Just run it by hand. Separately, GitHub disables scheduled workflows after **60 days with no commits** to the repository, so check the workflow is still enabled |
+| The run is late | GitHub's scheduler is delayed under load. Every run of this job so far has started four to eight hours after 04:00 UTC, so a draft arriving mid-afternoon in Chennai is normal, not a fault |
 | The run failed on the first step | `ANTHROPIC_API_KEY` is missing or wrong |
-| The run failed after researching | Both drafts were rejected by the checks above. The log says which rule. Nothing was written, which is correct |
+| The run failed after researching, and the log names a rule | Both drafts were rejected by the checks above. Nothing was written, which is correct |
 
 ## The GitHub token
 
