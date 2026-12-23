@@ -15,6 +15,8 @@ const {
      under /admin/preview/. Azure already refuses those to anyone without a
      role, so this is belt and braces for a URL that leaks into a link. */
   noindex = false,
+  /* The page opens on a light background rather than the dark band. */
+  solidNav = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -107,7 +109,7 @@ const graphs = [business, breadcrumbLd, ...jsonld].filter(Boolean);
 </head>
 <body>
 
-<Nav />
+<Nav solid={solidNav} />
 
 <slot />
 

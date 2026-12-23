@@ -10,7 +10,7 @@
 <style>
 :root{
   --navy:#0d2250;--navy-dark:#07163a;--blue:#2563eb;--blue-light:#60a5fa;
-  --bg:#f0f4f8;--white:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+  --bg:#f0f4f8;--white:#fff;--text:#1e293b;--muted:#556379;--border:#e2e8f0;
   --green:#16a34a;--amber:#d97706;--card:#fff;--radius:12px;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -30,8 +30,8 @@ nav{background:var(--navy-dark);padding:13px 5%;display:flex;align-items:center;
 .hero h1 span{color:var(--blue-light);}
 .hero p{color:rgba(255,255,255,.6);font-size:14px;line-height:1.7;max-width:560px;}
 
-.main-wrap{max-width:1100px;margin:0 auto;padding:36px 5% 60px;display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start;}
-@media(max-width:860px){.main-wrap{grid-template-columns:1fr;}}
+.main-wrap{max-width:1100px;margin:0 auto;padding:36px 5% 60px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start;}
+@media(max-width:860px){.main-wrap{grid-template-columns:minmax(0,1fr);}}
 
 /* CALCULATOR CARD */
 .calc-card{background:var(--white);border-radius:16px;box-shadow:0 4px 24px rgba(13,34,80,.10);overflow:hidden;}
@@ -58,10 +58,10 @@ nav{background:var(--navy-dark);padding:13px 5%;display:flex;align-items:center;
 .mat-name{font-size:12px;font-weight:700;color:var(--text);}
 .mat-density{font-size:10px;color:var(--muted);margin-top:2px;font-family:'JetBrains Mono',monospace;}
 
-.dims-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.dim-field{display:flex;flex-direction:column;gap:5px;}
+.dims-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.dim-field{min-width:0;display:flex;flex-direction:column;gap:5px;}
 .dim-field label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
-.dim-field input{background:#f8fafc;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;font-family:'JetBrains Mono',monospace;color:var(--text);outline:none;transition:border-color .2s;}
+.dim-field input{width:100%;min-width:0;background:#f8fafc;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;font-family:'JetBrains Mono',monospace;color:var(--text);outline:none;transition:border-color .2s;}
 .dim-field input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.08);}
 .dim-unit{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
 .price-row{display:flex;gap:10px;align-items:flex-end;}
@@ -109,13 +109,16 @@ canvas#shapeCanvas{width:100%;height:100%;display:block;}
 .ref-cell .dl{color:var(--muted);font-size:10px;}
 
 .page-footer{background:var(--navy-dark);padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
-.page-footer span{color:rgba(255,255,255,.3);font-size:12px;}
+.page-footer span{color:rgba(255,255,255,.66);font-size:12px;}
 .page-footer a{color:var(--blue-light);font-size:12px;text-decoration:none;}
 
 /* Touch targets. 38px is reachable but fiddly with a thumb on a shop floor;
    44px is the figure both Apple and Google publish. */
 @media (max-width: 760px){
   input, select, button, .type-btn{min-height:44px;}
+  /* under 16px, iOS zooms the page on focus and stays zoomed */
+  input, select{font-size:16px!important;}
+  .dim-field input::placeholder{font-size:13px;}
 }
 </style>
 
@@ -257,7 +260,7 @@ canvas#shapeCanvas{width:100%;height:100%;display:block;}
 </div>
 
 <div class="page-footer">
-  <span>© 2025 JMC Engineering · info@jmcengg.com · Padi, Chennai</span>
+  <span>© <span id="yr">2026</span><script>document.getElementById('yr').textContent=new Date().getFullYear()</script> JMC Engineering · info@jmcengg.com · Padi, Chennai</span>
   <a href="index.html">← Back to Main Site</a>
 </div>
 

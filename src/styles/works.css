@@ -1,0 +1,30 @@
+/* The photograph grid and viewer. Loaded only where WorkGrid is used.
+
+   auto-fit, not auto-fill: auto-fill keeps empty columns, so three
+   photographs left two visible holes on a desktop. Captions are always
+   visible because hover does not exist on a phone. */
+.works-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;}
+.work-item a{position:relative;display:block;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;border:1px solid var(--hairline-inv);background:var(--steel);transition:border-color .3s;}
+.work-item a:hover{border-color:var(--line);}
+.work-item a:focus-visible{outline:2px solid var(--amber);outline-offset:3px;}
+.work-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease);}
+.work-item a:hover img{transform:scale(1.04);}
+.work-lb{position:absolute;inset:auto 0 0;padding:38px 16px 14px;color:#fff;font-family:var(--font-d);font-size:15px;font-weight:600;line-height:1.3;background:linear-gradient(to top,rgba(8,21,48,.94),rgba(8,21,48,0));}
+
+.lb{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(8,21,48,.96);color:#fff;}
+.lb::backdrop{background:rgba(8,21,48,.96);}
+.lb figure{height:100%;margin:0;padding:64px 20px 20px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;pointer-events:none;}
+.lb img{width:100%;height:100%;object-fit:contain;}
+.lb figcaption{display:flex;justify-content:center;gap:16px;align-items:baseline;font-family:var(--font-d);font-size:16px;padding-bottom:52px;}
+.lb figcaption span{font-family:var(--font-m);font-size:12px;color:var(--txt-inv-mut);white-space:nowrap;}
+.lb button{position:absolute;width:48px;height:48px;border-radius:var(--r);border:1px solid var(--hairline-inv);background:var(--steel);color:#fff;font-size:18px;cursor:pointer;}
+.lb button:hover{background:var(--blue);}
+.lb-x{top:12px;right:12px;}
+.lb-p{bottom:16px;left:calc(50% - 56px);}
+.lb-n{bottom:16px;left:calc(50% + 8px);}
+@media(min-width:760px){
+  .lb figure{padding:64px 90px 24px;}
+  .lb figcaption{padding-bottom:0;}
+  .lb-p{left:20px;bottom:calc(50% - 24px);}
+  .lb-n{left:auto;right:20px;bottom:calc(50% - 24px);}
+}

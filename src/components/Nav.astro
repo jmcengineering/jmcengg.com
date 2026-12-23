@@ -10,10 +10,14 @@
  * previously had neither - their links simply disappeared below 900px with
  * nothing to open them - so including it here fixes that by construction.
  */
-const { home = false } = Astro.props;
+import { worksHref } from '../data/gallery.js';
+
+/* `solid` is for pages that open on a light background, where the usual
+   transparent bar leaves white links on white. */
+const { home = false, solid = false } = Astro.props;
 const A = home ? '' : '/';
 ---
-<nav id="navbar" aria-label="Main navigation">
+<nav id="navbar" class:list={{ solid }} aria-label="Main navigation">
   <a href={A + "#hero"} class="nav-logo">
     <img src="/logo.png" alt="JMC Engineering logo" width="38" height="38"/>
     <span class="nav-brand">JMC <span>Engineering</span></span>
@@ -23,7 +27,7 @@ const A = home ? '' : '/';
     <li><a href="/capabilities/">Capabilities</a></li>
     <li><a href="/industries/">Industries</a></li>
     <li><a href="/services/2d-to-3d-cad-conversion/">2D&#8594;3D CAD</a></li>
-    <li><a href={A + "#works"}>Works</a></li>
+    <li><a href={worksHref(A)}>Works</a></li>
     <li><a href={A + "#process"}>Process</a></li>
     <li><a href={A + "#tools"}>Tools</a></li>
     <li><a href={A + "#insights"}>Insights</a></li>
@@ -40,7 +44,7 @@ const A = home ? '' : '/';
   <a href="/capabilities/">Capabilities</a>
   <a href="/industries/">Industries</a>
   <a href="/services/2d-to-3d-cad-conversion/">2D&#8594;3D CAD Conversion</a>
-  <a href={A + "#works"}>Works</a>
+  <a href={worksHref(A)}>Works</a>
   <a href={A + "#process"}>Process</a>
   <a href={A + "#tools"}>Tools</a>
   <a href={A + "#insights"}>Insights</a>

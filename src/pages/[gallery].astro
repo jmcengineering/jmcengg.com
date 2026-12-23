@@ -1,0 +1,56 @@
+---
+/* /our-work/ — every photograph, on a page of its own.
+
+   A dynamic route only so that it can choose not to exist: getStaticPaths
+   returns nothing until there are enough photographs, and then the page, the
+   navigation link and the sitemap entry all appear in the same build. The
+   threshold and the reasoning are in src/data/gallery.js. */
+import Page from '../layouts/Page.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import { works, hasWorkPage, WORK_PATH, galleryLd } from '../data/gallery.js';
+
+export function getStaticPaths() {
+  return hasWorkPage ? [{ params: { gallery: 'our-work' } }] : [];
+}
+
+const ld = {
+  '@context': 'https://schema.org',
+  ...galleryLd('https://jmcengg.com/our-work/#gallery', 'Our work — JMC Engineering, Padi, Chennai'),
+};
+---
+<Page
+  title="Our Work | Press Tools, Jigs & Fixtures — JMC Engineering"
+  description="Photographs of press tools, jigs, fixtures, gauges and machined parts from JMC Engineering, a precision tool room in Padi, Chennai. Send a drawing for a review."
+  crumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Our Work', href: WORK_PATH },
+  ]}
+  jsonld={[ld]}
+>
+  <main>
+    <header class="band">
+      <div class="band-in">
+        <nav class="crumb" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span>/</span> <span>Our Work</span>
+        </nav>
+        <h1>Our work</h1>
+        <p class="lede">Tooling and machined parts from the tool room. Select a photograph to see it full size.</p>
+      </div>
+    </header>
+
+    <div class="wrap" style="padding-block:52px">
+      <WorkGrid photos={works} eager={3} />
+    </div>
+
+    <section class="cta">
+      <div class="wrap">
+        <h2>Need something like this built?</h2>
+        <p>Send the component drawing. We will tell you whether it can be built as drawn, and what we would change.</p>
+        <div class="band-acts">
+          <a class="btn btn-p" href="/#contact">Send your drawing</a>
+          <a class="btn btn-o" href="/capabilities/">What we build</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Page>

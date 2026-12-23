@@ -15,6 +15,7 @@ import { capabilities } from '../data/capabilities.js';
 import { industries } from '../data/industries.js';
 import { published } from '../data/articles.js';
 import { isoDate } from '../data/article-meta.js';
+import { hasWorkPage, WORK_PATH } from '../data/gallery.js';
 
 const SITE = 'https://jmcengg.com';
 
@@ -22,10 +23,12 @@ const SITE = 'https://jmcengg.com';
    meaningfully changed — not the build date, which would tell Google every
    page changed every time anyone touched anything. */
 const STATIC = [
-  { path: '/', changefreq: 'weekly', priority: '1.0', lastmod: '2026-09-17' },
+  { path: '/', changefreq: 'weekly', priority: '1.0', lastmod: '2026-12-23' },
   { path: '/capabilities/', changefreq: 'weekly', priority: '0.9', lastmod: '2026-09-15' },
   { path: '/industries/', changefreq: 'weekly', priority: '0.9', lastmod: '2026-09-15' },
-  { path: '/insights/', changefreq: 'weekly', priority: '0.8', lastmod: '2026-09-18' },
+  { path: '/insights/', changefreq: 'weekly', priority: '0.8', lastmod: '2026-12-23' },
+  /* Exists only once there are enough photographs: src/data/gallery.js */
+  ...(hasWorkPage ? [{ path: WORK_PATH, changefreq: 'monthly', priority: '0.8', lastmod: '2026-12-23' }] : []),
   { path: '/services/2d-to-3d-cad-conversion/', changefreq: 'monthly', priority: '0.9', lastmod: '2026-10-13' },
   { path: '/pcd-calculator/', changefreq: 'monthly', priority: '0.8', lastmod: '2026-09-15' },
   { path: '/drill-calculator.html', changefreq: 'monthly', priority: '0.8', lastmod: '2026-09-15' },

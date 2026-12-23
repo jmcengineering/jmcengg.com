@@ -62,6 +62,10 @@ h3{font-size:18px;font-weight:600;color:var(--ink);}
 
 /* ── aside ── */
 .aside{display:flex;flex-direction:column;gap:20px;}
+/* On a desktop the sidebar ended a third of the way down and left a blank
+   column beside the rest of the page. The enquiry panel now goes last and
+   follows the reader. */
+@media(min-width:960px) and (min-height:640px){.aside .panel.dark{order:9;position:sticky;top:88px;}}
 .panel{background:var(--white);border:1px solid var(--hairline);border-radius:var(--r);padding:22px;
   box-shadow:var(--shadow);}
 .panel.dark{background:linear-gradient(150deg,var(--ink),var(--steel-2));border-color:var(--hairline-inv);color:var(--txt-inv);}
@@ -90,18 +94,6 @@ h3{font-size:18px;font-weight:600;color:var(--ink);}
 .card .go{display:inline-block;margin-top:14px;font-family:var(--font-d);font-size:13.5px;font-weight:600;
   color:var(--blue);transition:transform .25s var(--ease);}
 .card:hover .go{transform:translateX(4px);}
-
-/* ── faq ── */
-.faq{border-top:1px solid var(--hairline);}
-.faq details{border-bottom:1px solid var(--hairline);}
-.faq summary{cursor:pointer;padding:16px 0;font-family:var(--font-d);font-size:16.5px;font-weight:600;
-  color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:flex-start;}
-.faq summary::-webkit-details-marker{display:none;}
-.faq summary::after{content:'+';font-family:var(--font-m);font-size:19px;color:var(--blue);flex:none;
-  transition:transform .25s var(--ease);line-height:1;}
-.faq details[open] summary::after{transform:rotate(45deg);}
-.faq summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
-.faq p{padding:0 0 18px;color:var(--txt-mut);max-width:76ch;}
 
 /* ── related ── */
 .rel{background:var(--white);border-top:1px solid var(--hairline);padding-block:46px;}
@@ -132,8 +124,11 @@ h3{font-size:18px;font-weight:600;color:var(--ink);}
 .art-draft a{color:var(--blue);}
 
 .art-head{border-bottom:1px solid var(--hairline);padding-bottom:26px;margin-bottom:34px;}
-.art-cat{display:inline-block;font-family:var(--font-m);font-size:10px;letter-spacing:1.6px;
+/* The category colours are made for the dark cards; as text on white they
+   measured 1.5:1 to 3:1. Here the colour is a dot and the word is ink. */
+.art-cat{display:inline-flex;align-items:center;gap:8px;color:var(--txt-mut);font-family:var(--font-m);font-size:10px;letter-spacing:1.6px;
   text-transform:uppercase;border:1px solid var(--hairline);border-radius:99px;padding:4px 12px;margin-bottom:16px;}
+.art-cat::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--tint);}
 .art-head h1{font-family:var(--font-d);font-size:clamp(27px,4.4vw,40px);font-weight:700;color:var(--ink);
   line-height:1.2;letter-spacing:-.01em;margin:0 0 14px;}
 .art-sub{font-size:17.5px;color:var(--txt-mut);line-height:1.6;margin:0 0 18px;max-width:64ch;}

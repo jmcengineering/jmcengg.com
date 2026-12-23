@@ -14,14 +14,10 @@ name: Draft an article
 # The job needs one secret: ANTHROPIC_API_KEY, in Settings → Secrets and
 # variables → Actions. Without it the job stops immediately and says so.
 #
-# Three things worth knowing about GitHub's scheduler. Runs are often late —
-# every run of this job so far started four to eight hours after 04:00, not
-# tens of minutes. A scheduled workflow is disabled automatically after 60
-# days with no commits to the repository. And GitHub drops scheduled runs
-# outright when it is busy: the run due at 04:00 on 1 December 2026 had still
-# not appeared twelve hours later, with the workflow enabled and no run in the
-# Actions tab to look at. If a draft is missing, check whether a run exists at
-# all before assuming one failed.
+# Two things worth knowing about GitHub's scheduler. Runs are often very late:
+# this job has started anywhere from 5 to 20 hours after 04:00. So a missing run
+# is usually a late one; wait a day before starting one by hand. And a scheduled
+# workflow is disabled automatically after 60 days with no commits.
 #
 # When a run does fail, the alert job at the bottom files an issue. It was
 # added after three consecutive failures went unnoticed for six weeks.

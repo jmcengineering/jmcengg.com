@@ -87,7 +87,8 @@ HOW TO WRITE:
 - Use a markdown table when comparing things. Use a list only for actual lists.
 - Link to jmcengg.com's own pages where genuinely relevant and no more than
   three times: /capabilities/press-tools/, /capabilities/jig-fixtures/,
-  /capabilities/plastic-moulds/, /capabilities/gauges-and-spm/,
+  /capabilities/plastic-moulds/, /capabilities/gauges/,
+  /capabilities/special-purpose-machines/,
   /capabilities/forming-tools/, /capabilities/precision-machining/,
   /pcd-calculator/, /drill-calculator.html, /weight-calculator.html
 - End with one short paragraph on what the reader should do about it. Not a

@@ -330,11 +330,20 @@ is for the case where there is no issue either.
 
 | What happened | Why |
 |---|---|
-| The run failed after researching, and the log says *credit balance is too low* | **The most common cause by far.** The Anthropic account is out of credit. Top it up at [console.anthropic.com](https://console.anthropic.com) → Plans & Billing, then run the job by hand. Three runs failed this way between 1 October and 1 November 2026 |
-| Nothing at all, and no run in the Actions tab | GitHub drops or heavily delays scheduled runs when it is busy, with no log and no notification. On 1 December 2026 the 04:00 run had still not appeared twelve hours later. Just run it by hand. Separately, GitHub disables scheduled workflows after **60 days with no commits** to the repository, so check the workflow is still enabled |
-| The run is late | GitHub's scheduler is delayed under load. Every run of this job so far has started four to eight hours after 04:00 UTC, so a draft arriving mid-afternoon in Chennai is normal, not a fault |
+| The run failed within a minute or two, and the log says *credit balance is too low* | **The most common cause by far.** The Anthropic account is out of credit. Top it up at [console.anthropic.com](https://console.anthropic.com) → Plans & Billing, then run the job by hand. Five of the seven runs between 1 October and 15 December 2026 ended this way |
+| Nothing at all, and no run in the Actions tab | Usually it is only late: the 1 December and 15 December 2026 runs started 18 and 20 hours after their 04:00 UTC slot. Wait a day before running it by hand, or you get two. Separately, GitHub disables scheduled workflows after **60 days with no commits** to the repository, so check the workflow is still enabled |
+| The run is late | GitHub's scheduler is delayed under load. Runs of this job have started between 5 and 20 hours after 04:00 UTC, so a draft arriving the next morning in Chennai is normal, not a fault |
 | The run failed on the first step | `ANTHROPIC_API_KEY` is missing or wrong |
 | The run failed after researching, and the log names a rule | Both drafts were rejected by the checks above. Nothing was written, which is correct |
+
+## When the gallery gets its own page
+
+The homepage shows the photographs under Sample Works. Once there are **six**,
+the next build also creates `/our-work/`, points the Works link in the menu and
+footer at it, and adds it to the sitemap. Nothing needs switching on. Delete
+back below six and the page goes away again, so avoid that once Google has it.
+
+The number is `MIN_FOR_PAGE` in `src/data/gallery.js`.
 
 ## The GitHub token
 

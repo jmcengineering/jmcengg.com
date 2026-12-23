@@ -8,6 +8,8 @@
  * points at both hubs and the hubs link to every page. Twelve more footer
  * links would be clutter, not internal linking.
  */
+import { worksHref } from '../data/gallery.js';
+
 const { home = false } = Astro.props;
 const A = home ? '' : '/';
 ---
@@ -28,7 +30,7 @@ const A = home ? '' : '/';
         <li><a href={A + "#about"}>About Us</a></li>
         <li><a href="/capabilities/">Capabilities</a></li>
         <li><a href="/industries/">Industries</a></li>
-        <li><a href={A + "#works"}>Sample Works</a></li>
+        <li><a href={worksHref(A)}>Sample Works</a></li>
         <li><a href={A + "#machinery"}>Machinery</a></li>
         <li><a href={A + "#process"}>How We Work</a></li>
         <li><a href={A + "#insights"}>Insights</a></li>

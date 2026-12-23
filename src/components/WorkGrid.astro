@@ -1,0 +1,74 @@
+---
+/* The photograph grid and its full-size viewer, used by the homepage and by
+   /our-work/.
+
+   Every tile is an ordinary link to the image file, so it works without
+   JavaScript. The script upgrades it to a <dialog>, which brings Escape,
+   focus trapping and returning focus to the tile with it. */
+import '../styles/works.css';
+import { altFor } from '../data/gallery.js';
+
+const { photos, eager = 0 } = Astro.props;
+---
+<ul class="works-grid" data-works>
+  {photos.map((p, i) => (
+    <li class="work-item rv">
+      <a href={p.file} data-label={p.label}>
+        <img
+          src={p.file}
+          alt={altFor(p)}
+          width={p.w || 1600}
+          height={p.h || 1200}
+          loading={i < eager ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+        <span class="work-lb">{p.label}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<dialog class="lb" id="work-viewer" aria-label="Photograph viewer">
+  <figure>
+    <img alt="" />
+    <figcaption><b></b><span></span></figcaption>
+  </figure>
+  <button type="button" class="lb-x" data-close aria-label="Close">&#10005;</button>
+  <button type="button" class="lb-p" data-step="-1" aria-label="Previous photograph">&#8592;</button>
+  <button type="button" class="lb-n" data-step="1" aria-label="Next photograph">&#8594;</button>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('work-viewer') as HTMLDialogElement | null;
+  const tiles = [...document.querySelectorAll<HTMLAnchorElement>('[data-works] a')];
+  if (dlg && tiles.length && typeof dlg.showModal === 'function') {
+    const img = dlg.querySelector('img')!;
+    const label = dlg.querySelector('b')!;
+    const count = dlg.querySelector('figcaption span')!;
+    let at = 0;
+    const show = (i: number) => {
+      at = (i + tiles.length) % tiles.length;
+      img.src = tiles[at].href;
+      img.alt = tiles[at].querySelector('img')!.alt;
+      label.textContent = tiles[at].dataset.label || '';
+      count.textContent = `${at + 1} / ${tiles.length}`;
+    };
+    tiles.forEach((t, i) => t.addEventListener('click', (e) => {
+      /* Leave ctrl/cmd/middle click alone: opening in a new tab still works. */
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      show(i);
+      dlg.showModal();
+    }));
+    dlg.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => {
+      b.hidden = tiles.length < 2;
+      b.addEventListener('click', () => show(at + Number(b.dataset.step)));
+    });
+    dlg.querySelector('[data-close]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(at - 1);
+      if (e.key === 'ArrowRight') show(at + 1);
+    });
+  }
+</script>

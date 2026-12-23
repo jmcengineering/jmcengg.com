@@ -10,7 +10,7 @@
 <style>
 :root{
   --navy:#0d2250;--navy-dark:#07163a;--blue:#2563eb;--blue-light:#60a5fa;
-  --bg:#f0f4f8;--white:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+  --bg:#f0f4f8;--white:#fff;--text:#1e293b;--muted:#556379;--border:#e2e8f0;
   --green:#16a34a;--amber:#d97706;--red:#dc2626;--steel:#94a3b8;
   --card:#fff;--radius:12px;
 }
@@ -67,9 +67,9 @@ tbody tr:last-child{border-bottom:none;}
 td{padding:11px 12px;font-size:13px;text-align:center;color:var(--text);}
 td:first-child{text-align:left;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:var(--navy);}
 .td-mono{font-family:'JetBrains Mono',monospace;font-size:12px;}
-.td-green{color:var(--green);font-weight:600;}
+.td-green{color:#15803d;font-weight:600;}
 .td-blue{color:var(--blue);font-weight:600;}
-.td-amber{color:var(--amber);font-weight:600;}
+.td-amber{color:#b45309;font-weight:600;}
 .tag-type{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:.5px;margin-left:6px;}
 .tag-through{background:#dcfce7;color:#166534;}
 .tag-blind{background:#fef3c7;color:#713f12;}
@@ -103,7 +103,7 @@ td:first-child{text-align:left;font-family:'Rajdhani',sans-serif;font-size:15px;
 
 /* FOOTER */
 .page-footer{background:var(--navy-dark);padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
-.page-footer span{color:rgba(255,255,255,.3);font-size:12px;}
+.page-footer span{color:rgba(255,255,255,.66);font-size:12px;}
 .page-footer a{color:var(--blue-light);font-size:12px;text-decoration:none;}
 
 /* ── phones: the table becomes one card per size ──
@@ -149,13 +149,15 @@ td:first-child{text-align:left;font-family:'Rajdhani',sans-serif;font-size:15px;
   }
   #drillTable td:first-child::before{display:none;}
   #drillTable td:first-child strong{font-size:20px;color:var(--navy);}
-  .anim-panel{display:none;}
+  .anim-panel{display:none!important;}  /* its layout is an inline style */
 }
 
 /* Touch targets. 38px is reachable but fiddly with a thumb on a shop floor;
    44px is the figure both Apple and Google publish. */
 @media (max-width: 760px){
   input, select, button, .type-btn{min-height:44px;}
+  /* under 16px, iOS zooms the page on focus and stays zoomed */
+  input, select{font-size:16px!important;}
 }
 </style>
 
@@ -257,7 +259,7 @@ td:first-child{text-align:left;font-family:'Rajdhani',sans-serif;font-size:15px;
 </div>
 
 <div class="page-footer">
-  <span>© 2025 JMC Engineering · info@jmcengg.com · Padi, Chennai</span>
+  <span>© <span id="yr">2026</span><script>document.getElementById('yr').textContent=new Date().getFullYear()</script> JMC Engineering · info@jmcengg.com · Padi, Chennai</span>
   <a href="index.html">← Back to Main Site</a>
 </div>
 
