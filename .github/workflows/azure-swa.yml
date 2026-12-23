@@ -83,6 +83,7 @@ jobs:
           path: |
             dist
             api
+            scripts/indexnow.mjs
             !api/test
           retention-days: 3
           if-no-files-found: error
@@ -121,6 +122,13 @@ jobs:
           echo "::add-mask::$token"
           echo "token=$token" >> "$GITHUB_OUTPUT"
 
+      # Has to run before publishing: it compares the live pages with the new
+      # ones. See scripts/indexnow.mjs. Neither step can fail the deploy.
+      - name: Work out which pages changed
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node scripts/indexnow.mjs plan
+
       - name: Publish
         id: publish
         uses: Azure/static-web-apps-deploy@v1
@@ -142,6 +150,11 @@ jobs:
           # Oryx". Do not delete the line to silence the warning; that would
           # hand the API to Oryx, which is the thing being avoided.
           skip_api_build: true
+
+      - name: Tell Bing which pages changed
+        continue-on-error: true
+        timeout-minutes: 4
+        run: node scripts/indexnow.mjs send
 
       - name: Sign out
         if: always()

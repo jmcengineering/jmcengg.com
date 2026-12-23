@@ -71,6 +71,13 @@ npm run build    # -> dist/
 npm run preview  # serve dist/ locally
 ```
 
+## Telling search engines about changes
+
+Every production deploy reports the pages it changed to Bing through IndexNow
+(`scripts/indexnow.mjs`). The 32-character `.txt` file in `public/` is the key
+that proves the site is ours; it is public by design and must not be deleted.
+Google does not use IndexNow: request indexing in Search Console for that.
+
 ## The PCD calculator
 
 `/pcd-calculator/` is an Astro page (`src/pages/pcd-calculator.astro`) with its
