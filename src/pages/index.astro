@@ -16,6 +16,7 @@ import '../styles/home.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Floats from '../components/Floats.astro';
+import { TOOLS } from '../data/tools.js';
 import WorkGrid from '../components/WorkGrid.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { published as publishedArticles } from '../data/articles.js';
@@ -514,24 +515,14 @@ const galleryJson = homeGallery
     <p class="sec-sub" style="margin:0 auto;">Practical tools built for engineers and machinists — free, no login required.</p>
   </div>
   <div class="tools-grid">
-    <a href="/drill-calculator.html" class="tool-card bracketed rv d1">
-      <div class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
-      <h3>Drill &amp; Tolerance Calculator</h3>
-      <p>Full metric drill chart with tap-drill, clearance, counterbore &amp; CSK sizes — with a live drilling animation and cross-section view.</p>
-      <span class="tgo">Open Calculator →</span>
-    </a>
-    <a href="/pcd-calculator/" class="tool-card bracketed rv d2">
-      <div class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 2"/><circle cx="12" cy="3.6" r="1.8"/><circle cx="19.3" cy="7.8" r="1.8"/><circle cx="19.3" cy="16.2" r="1.8"/><circle cx="12" cy="20.4" r="1.8"/><circle cx="4.7" cy="16.2" r="1.8"/><circle cx="4.7" cy="7.8" r="1.8"/></svg></div>
-      <h3>PCD Hole Calculator</h3>
-      <p>Bolt circle coordinates for jig boring, CNC drilling and wire-cut — with web checks, and DXF, G-code, CSV and PDF export.</p>
-      <span class="tgo">Open Calculator →</span>
-    </a>
-    <a href="/weight-calculator.html" class="tool-card bracketed rv d3">
-      <div class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7a3.5 3.5 0 007 0zM17 7l-3 7a3.5 3.5 0 007 0z"/></svg></div>
-      <h3>Material Weight Calculator</h3>
-      <p>Weight and cost for round bar, square, flat, sheet, hex &amp; pipe — MS, SS, aluminium, brass, EN8, EN24 and more.</p>
-      <span class="tgo">Open Calculator →</span>
-    </a>
+    {TOOLS.map((t, i) => (
+      <a href={t.href} class={`tool-card bracketed rv d${i + 1}`}>
+        <div class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.icon} /></svg></div>
+        <h3>{t.name}</h3>
+        <p>{t.blurb}</p>
+        <span class="tgo">Open calculator →</span>
+      </a>
+    ))}
   </div>
 </section>
 

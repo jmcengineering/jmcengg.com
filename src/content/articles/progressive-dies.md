@@ -56,7 +56,7 @@ Punch-to-die clearance is one of the most misunderstood variables in die design.
 > 
 > JMC Engineering Guideline
 
-For CRCA steel up to 2mm: clearance per side = 5–8% of material thickness. For harder materials (SS 304, HR steel above 3mm): 10–12% per side. These are starting points — final clearance is validated during first article tryout.
+For CRCA steel up to 2mm: clearance per side = 5–8% of material thickness. For harder materials (SS 304, HR steel above 3mm): 10–12% per side. These are starting points — final clearance is validated during first article tryout. Our [press tonnage calculator](/press-tonnage-calculator/) applies them and gives you the punch and die sizes.
 
 For tight-tolerance holes (IT7 or better), we use carbide punches with ground clearance surfaces. For general piercing in softer materials, HSS D2 tool steel at 58–62 HRC is our standard.
 

@@ -52,6 +52,21 @@
       "statusCode": 301
     },
     {
+      "route": "/weight-calculator.html",
+      "redirect": "/metal-weight-calculator/",
+      "statusCode": 301
+    },
+    {
+      "route": "/weight-calculator",
+      "redirect": "/metal-weight-calculator/",
+      "statusCode": 301
+    },
+    {
+      "route": "/drill-calculator.html",
+      "redirect": "/drill-calculator/",
+      "statusCode": 301
+    },
+    {
       "route": "/og-cover.png",
       "redirect": "/og-cover.jpg",
       "statusCode": 301

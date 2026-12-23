@@ -1,0 +1,38 @@
+/* The weight, drill and tonnage calculators. The input panels and the readout
+   come from pcd.css; this adds the charts and the reading matter below them. */
+.dro-cell .v{overflow-wrap:anywhere;}
+.dro-cell .v[data-long]{font-size:20px;}
+.shape-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px;border:0;padding:0;}
+.shape-pick label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;border:1px solid var(--hairline);border-radius:6px;font-size:14px;color:var(--ink);cursor:pointer;}
+.shape-pick label:has(:checked){border-color:var(--blue);background:#EAF1FE;}
+.fld input,.fld select,.r2,.r2 > *{min-width:0;}
+.r2{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;}
+
+.calc-more{margin-top:52px;}
+.calc-more > h2{font-family:var(--font-d);font-size:clamp(22px,3vw,28px);margin:44px 0 10px;color:var(--ink);}
+.calc-more > h2:first-child{margin-top:0;}
+.calc-more > p{font-size:16px;color:var(--txt-mut);max-width:72ch;margin-bottom:16px;}
+.calc-more a:not(.go){color:var(--blue);}
+.calc-more .formula{font-family:var(--font-m);font-size:15px;color:var(--ink);background:var(--white);border-left:3px solid var(--blue);padding:12px 16px;max-width:none;overflow-wrap:anywhere;}
+
+.chart{overflow-x:auto;background:var(--white);border:1px solid var(--hairline);border-radius:var(--r);margin-bottom:12px;}
+.chart table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;}
+.chart caption{text-align:left;padding:13px 16px;font-family:var(--font-d);font-weight:600;font-size:15px;color:var(--ink);border-bottom:1px solid var(--hairline);}
+.chart th,.chart td{padding:9px 16px;text-align:right;border-bottom:1px solid #EAEDF2;white-space:nowrap;}
+.chart thead th{font-size:13px;font-weight:600;color:var(--txt-mut);background:#F1F4F9;white-space:normal;vertical-align:bottom;}
+.chart th:first-child,.chart td:first-child{text-align:left;position:sticky;left:0;background:var(--white);font-weight:600;color:var(--ink);}
+.chart thead th:first-child{background:#F1F4F9;}
+.chart .txt{text-align:left;white-space:normal;}
+.chart tbody tr:last-child > *{border-bottom:none;}
+.chart tr.on > *{background:#EAF1FE;}
+.swipe{display:none;font-size:13px;color:var(--txt-mut);margin-bottom:8px;}
+@media(max-width:760px){.swipe{display:block;}.chart th,.chart td{padding:9px 12px;}}
+
+.list-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;}
+.chart button.rm{border:0;background:none;color:#B23B2E;font:inherit;padding:6px;cursor:pointer;}
+.sect{background:var(--white);border:1px solid var(--hairline);border-radius:var(--r);padding:12px;margin-bottom:20px;}
+.sect svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;}
+@media print{#navbar,.mobile-menu,#wa-float,#back-top,footer,.cta,.acts{display:none!important;}}
+.dro-cell .v[id^=o-] small{margin-left:0;}
+.tp .r2 > .fld{margin-bottom:0;}
+.tp .r2:not(:last-child){margin-bottom:12px;}

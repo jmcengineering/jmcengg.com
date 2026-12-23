@@ -1,4 +1,5 @@
 ---
+import { TOOLS } from '../../data/tools.js';
 import Page from '../../layouts/Page.astro';
 import { capabilities } from '../../data/capabilities.js';
 import { bySlug as industryBySlug } from '../../data/industries.js';
@@ -137,9 +138,7 @@ const serviceLd = {
         <div class="panel">
           <h3>Free engineering tools</h3>
           <ul class="ticks">
-            <li><a href="/pcd-calculator/">PCD hole calculator</a></li>
-            <li><a href="/drill-calculator.html">Drill &amp; tolerance calculator</a></li>
-            <li><a href="/weight-calculator.html">Material weight calculator</a></li>
+            {TOOLS.map((t) => <li><a href={t.href}>{t.name}</a></li>)}
           </ul>
         </div>
       </aside>

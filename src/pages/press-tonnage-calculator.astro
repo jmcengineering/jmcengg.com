@@ -1,0 +1,133 @@
+---
+import Page from '../layouts/Page.astro';
+import ToolTail from '../components/ToolTail.astro';
+import '../styles/pcd.css';
+import '../styles/calc.css';
+import { SHEETS, KN_PER_TONNE } from '../lib/blanking.js';
+import { toolLd, faqLd } from '../data/tools.js';
+
+const PATH = '/press-tonnage-calculator/';
+const THICK = [0.8, 1, 1.2, 1.6, 2, 2.5, 3, 4, 5, 6];
+const COLS = ['crca', 'hr', 'e250', 'ss304', 'al'].map((id) => SHEETS.find((s) => s.id === id));
+const faq = [
+  { q: 'How do you calculate blanking force?', a: 'Multiply the length of the cut edge by the sheet thickness and the shear strength of the material. In millimetres and N/mm² the answer is in newtons. Divide by 9807 for tonnes. A 100 × 60 mm blank in 2 mm CRCA is 320 × 2 × 300 = 192,000 N, or 19.6 tonnes.' },
+  { q: 'What shear strength should I use?', a: 'If you have the mill certificate, take 80% of the tensile strength. The figures here are the upper end of published ranges, so they lean towards more press rather than less.' },
+  { q: 'What is the right clearance between punch and die?', a: 'For CRCA up to 2 mm we start at 5 to 8% of sheet thickness on each side. For SS 304, and for hot rolled sheet above 3 mm, we start at 10 to 12% on each side. The final figure is settled at tryout, on the burr. Check whether a chart gives clearance per side or in total: the total is double.' },
+  { q: 'Does the clearance go on the punch or the die?', a: 'For a blank, the die is made to the blank size and the punch is smaller. For a hole, the punch is made to the hole size and the die is larger.' },
+  { q: 'Can I reduce the tonnage?', a: 'Yes. Grind shear on the punch or the die, or step the punches so they do not all cut at once. Neither changes the clearance. This calculator assumes flat punches cutting together, which is the worst case.' },
+];
+---
+<Page
+  title="Press Tonnage Calculator | Blanking Force & Die Clearance"
+  description="Free press tonnage calculator for blanking and piercing. Cutting force in kN and tonnes, press size, clearance per side, punch and die size for CRCA, HR and SS."
+  crumbs={[{ label: 'Home', href: '/' }, { label: 'Press Tonnage Calculator', href: PATH }]}
+  jsonld={[toolLd(PATH, 'Press Tonnage and Die Clearance Calculator', 'Blanking and piercing force, press size, cutting clearance and punch and die sizes for sheet metal.'), faqLd(faq)]}
+>
+  <main>
+    <header class="band"><div class="band-in">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>Press Tonnage Calculator</span></nav>
+      <h1>Press tonnage calculator</h1>
+      <p class="lede">Blanking and piercing force for CRCA, HR, stainless, aluminium, brass and copper, with the press to run it on, the cutting clearance, and the punch and die sizes.</p>
+    </div></header>
+
+    <div class="tool">
+      <div class="tool-grid">
+        <form id="calc" novalidate>
+          <div class="tp">
+            <h2>Sheet</h2>
+            <div class="fld"><label for="mat">Material</label><select id="mat">{SHEETS.map((s) => <option value={s.id}>{s.name}</option>)}</select></div>
+            <div class="r2">
+              <div class="fld"><label for="t">Thickness, mm</label><input id="t" type="number" inputmode="decimal" min="0" step="any" value="2" /></div>
+              <div class="fld"><label for="shear">Shear, N/mm²</label><input id="shear" type="number" inputmode="decimal" min="0" step="any" value="300" /></div>
+            </div>
+          </div>
+          <div class="tp">
+            <h2>What is cut in one stroke</h2>
+            <div class="fld"><label for="shape">Blank outline</label>
+              <select id="shape"><option value="rect">Rectangle</option><option value="round">Round</option><option value="custom">Other: enter the perimeter</option><option value="none">No blanking, holes only</option></select></div>
+            <div class="r2" data-for="rect">
+              <div class="fld"><label for="a">Length, mm</label><input id="a" type="number" inputmode="decimal" min="0" step="any" value="100" /></div>
+              <div class="fld"><label for="b">Width, mm</label><input id="b" type="number" inputmode="decimal" min="0" step="any" value="60" /></div>
+            </div>
+            <div class="fld" data-for="rect" style="margin-top:12px"><label for="r">Corner radius, mm</label><input id="r" type="number" inputmode="decimal" min="0" step="any" value="0" /></div>
+            <div class="fld" data-for="round" hidden><label for="d">Blank diameter, mm</label><input id="d" type="number" inputmode="decimal" min="0" step="any" value="50" /></div>
+            <div class="fld" data-for="custom" hidden><label for="p">Perimeter, mm</label><input id="p" type="number" inputmode="decimal" min="0" step="any" value="320" /></div>
+            <div class="r2">
+              <div class="fld"><label for="hn">Round holes</label><input id="hn" type="number" inputmode="numeric" min="0" step="1" value="0" /></div>
+              <div class="fld"><label for="hd">Hole diameter, mm</label><input id="hd" type="number" inputmode="decimal" min="0" step="any" value="10" /></div>
+            </div>
+          </div>
+          <div class="tp">
+            <h2>Allowances</h2>
+            <div class="fld"><label for="c">Clearance per side, % of thickness</label><input id="c" type="number" inputmode="decimal" min="0" step="any" value="6" /></div>
+            <div class="r2">
+              <div class="fld"><label for="strip">Stripping, %</label><input id="strip" type="number" inputmode="decimal" min="0" step="any" value="15" /></div>
+              <div class="fld"><label for="use">Use of press rating, %</label><input id="use" type="number" inputmode="decimal" min="1" max="100" step="any" value="70" /></div>
+            </div>
+          </div>
+        </form>
+
+        <div>
+          <div class="dro" aria-live="polite"><div class="dro-grid">
+            <div class="dro-cell"><div class="k">CUTTING FORCE</div><div class="v" id="o-t">19.6<small> tonnes</small></div></div>
+            <div class="dro-cell"><div class="k">WITH STRIPPING</div><div class="v" id="o-total">22.5<small> tonnes</small></div></div>
+            <div class="dro-cell"><div class="k">PRESS TO USE</div><div class="v" id="o-press">50<small> tonnes</small></div></div>
+            <div class="dro-cell"><div class="k">CLEARANCE PER SIDE</div><div class="v" id="o-c">0.12<small> mm</small></div></div>
+          </div></div>
+          <div class="note" id="work">Cut length 320 mm × 2 mm × 300 N/mm² = 192 kN cutting, plus 28.8 kN stripping. At 70% of its rating the press needs 32.2 tonnes, so the next common size is 50.</div>
+          <div id="warn"></div>
+
+          <div class="chart" id="sizes" style="margin-top:20px"><table>
+            <caption>Punch and die sizes, mm</caption>
+            <thead><tr><th>Cut</th><th>Punch</th><th>Die</th></tr></thead>
+            <tbody><tr><td>Blank</td><td>99.76 × 59.76</td><td>100 × 60</td></tr></tbody>
+          </table></div>
+
+          <figure class="sect">
+            <svg viewBox="0 0 560 250" role="img" aria-label="Section through a punch, sheet and die, showing the clearance on each side of the punch">
+              <g font-family="IBM Plex Mono,monospace" font-size="13" fill="#54658A">
+                <rect x="190" y="20" width="180" height="98" fill="#EAF1FE" stroke="#0D2350" stroke-width="1.5" /><text x="280" y="72" text-anchor="middle" fill="#0D2350">PUNCH</text>
+                <rect x="40" y="120" width="480" height="20" fill="#F5A623" fill-opacity=".28" stroke="#B97708" /><text x="50" y="111">SHEET, t</text>
+                <path d="M40 142h132v88H40zM388 142h132v88H388z" fill="#EAF1FE" stroke="#0D2350" stroke-width="1.5" /><text x="106" y="192" text-anchor="middle" fill="#0D2350">DIE</text><text x="454" y="192" text-anchor="middle" fill="#0D2350">DIE</text>
+                <path d="M190 118v104M370 118v104" stroke="#2563EB" stroke-dasharray="5 4" /><path d="M172 214h18M370 214h18" stroke="#2563EB" stroke-width="3" />
+                <text x="280" y="211" text-anchor="middle" fill="#2563EB">CLEARANCE</text><text x="280" y="228" text-anchor="middle" fill="#2563EB">PER SIDE</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+      </div>
+
+      <div class="calc-more">
+        <h2>Blanking force formula</h2>
+        <p class="formula">Force (N) = cut length (mm) × thickness (mm) × shear strength (N/mm²)</p>
+        <p>Cut length is every edge cut in the same stroke. In a compound die that is the outline plus all the holes. In a progressive die, add up every station, because they all hit together.</p>
+        <p>Do not run a press at its full rating. The rated tonnage is only available near the bottom of the stroke, and shock load as the sheet breaks through is hard on the press. About 70% is a common working limit, and you can change it above.</p>
+
+        <h2>Tonnage chart for 100 mm of cut</h2>
+        <p>Cutting force only, in tonnes, before stripping. For a 250 mm cut, multiply by 2.5.</p>
+        <p class="swipe">Swipe the chart sideways for more columns.</p>
+        <div class="chart" tabindex="0" role="region" aria-label="Press tonnage chart"><table>
+          <thead><tr><th>Thickness, mm</th>{COLS.map((s) => <th>{s.name}</th>)}</tr></thead>
+          <tbody>{THICK.map((t) => <tr><td>{t}</td>{COLS.map((s) => <td>{((100 * t * s.shear) / 1000 / KN_PER_TONNE).toFixed(1)}</td>)}</tr>)}</tbody>
+        </table></div>
+
+        <h2>Shear strength and clearance chart</h2>
+        <p>Starting values. Shear strength is the upper end of published ranges. Clearance is per side; for CRCA above 2 mm start at 8%, and for hot rolled sheet above 3 mm at 11%.</p>
+        <div class="chart"><table>
+          <thead><tr><th class="txt">Material</th><th>Shear, N/mm²</th><th>Clearance per side</th></tr></thead>
+          <tbody>{SHEETS.map((s) => <tr><td class="txt">{s.name}</td><td>{s.shear}</td><td>{s.clearance}%</td></tr>)}</tbody>
+        </table></div>
+        <p>How we choose clearance, pilots and die steel is in <a href="/insights/progressive-dies/">how we design progressive dies</a>. To cost the strip, use the <a href="/metal-weight-calculator/">metal weight calculator</a>.</p>
+
+        <ToolTail faq={faq} current={PATH} />
+      </div>
+    </div>
+
+    <section class="cta"><div class="wrap">
+      <h2>Need the tool as well as the tonnage?</h2>
+      <p>We design and build blanking, piercing, compound and progressive dies in Padi, Chennai. Send the component drawing and your press details for a free engineering review.</p>
+      <div class="band-acts"><a class="btn-p" href="/#contact">Send your drawing</a><a class="btn-o" href="/capabilities/press-tools/">Press tools and dies</a></div>
+    </div></section>
+  </main>
+  <script>import '../scripts/tonnage.js';</script>
+</Page>

@@ -18,6 +18,8 @@ The most common root cause of fixture-related scrap. A fixture without a clearly
 
 **Result:** Every part sits in the same position, every time. Measurement repeatability is built in, not hoped for.
 
+If you are dimensioning the locating dowels, our [tap drill and clearance chart](/drill-calculator/) has the H7 hole and m6 dowel limits.
+
 ### Mistake #2 — Wrong Clamping Sequence and Direction
 
 Clamping force must always push the part towards its locators — never away, never perpendicular to a free surface. We've seen fixtures where the clamping sequence was never documented, so different operators clamp in different orders, causing the part to seat slightly differently each time.

@@ -1,0 +1,96 @@
+---
+import Page from '../layouts/Page.astro';
+import ToolTail from '../components/ToolTail.astro';
+import '../styles/pcd.css';
+import '../styles/calc.css';
+import { THREADS, FINE, FITS, counterboreDepth, simUrl } from '../lib/threads.js';
+import { toolLd, faqLd } from '../data/tools.js';
+
+const PATH = '/drill-calculator/';
+const start = THREADS.find((t) => t.s === 'M8');
+const dash = (v) => v ?? '—';
+const um = ([lo, hi]) => [hi, lo].map((v) => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0')).join(' / ');
+const faq = [
+  { q: 'What is the tap drill size for M8, M10 and M12?', a: 'For standard coarse threads: M8 × 1.25 uses a 6.8 mm drill, M10 × 1.5 uses 8.5 mm and M12 × 1.75 uses 10.2 mm.' },
+  { q: 'How do you work out a tap drill size?', a: 'Subtract the pitch from the thread diameter. M10 × 1.5 is 10 − 1.5 = 8.5 mm. M10 × 1.25 fine is 8.75, and the standard drill is 8.8 mm. This suits cutting taps. Thread-forming taps need a larger hole, so use the tap maker’s figure.' },
+  { q: 'What size counterbore does an M6 Allen cap screw need?', a: '11 mm diameter and about 6.4 mm deep. The head itself is 10 mm in diameter and 6 mm high, so a 10 mm counterbore is too tight for it.' },
+  { q: 'Which clearance hole should I use, fine, medium or coarse?', a: 'Medium is the normal choice: 6.6 mm for M6, 9 mm for M8, 11 mm for M10. Use fine where the plates are doweled or the holes are accurately pitched, and coarse where parts are welded, cast or hard to line up.' },
+  { q: 'What tolerance should a dowel hole have?', a: 'H7 for the hole with an m6 dowel gives a firm location. For a 10 mm dowel, H7 is +0.015 / 0 mm. Drill and ream it; a drilled hole will not hold H7.' },
+];
+---
+<Page
+  title="Tap Drill Size Chart & Clearance Holes, M2–M30 | JMC"
+  description="Metric tap drill size chart, M2 to M30: tapping drill, clearance hole, counterbore and countersink for Allen screws, plus H7 dowel fits. Free, no login."
+  crumbs={[{ label: 'Home', href: '/' }, { label: 'Tap Drill & Clearance Chart', href: PATH }]}
+  jsonld={[toolLd(PATH, 'Tap Drill and Clearance Hole Calculator', 'Tap drill, clearance, counterbore and countersink sizes for metric threads.'), faqLd(faq)]}
+>
+  <main>
+    <header class="band"><div class="band-in">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>Tap Drill &amp; Clearance Chart</span></nav>
+      <h1>Tap drill and clearance chart</h1>
+      <p class="lede">Pick a screw size and read off the tapping drill, clearance hole, counterbore and countersink. The full charts from M2 to M30 are below, with fits for dowels and shafts.</p>
+    </div></header>
+
+    <div class="tool">
+      <div class="tool-grid">
+        <div class="tp">
+          <h2>Screw size</h2>
+          <div class="fld"><label for="size">Thread</label>
+            <select id="size">{THREADS.map((t) => <option value={t.s} selected={t === start}>{t.s} × {t.p}</option>)}</select></div>
+          <div class="fld"><label for="fit">Clearance</label>
+            <select id="fit"><option value="fine">Fine</option><option value="medium" selected>Medium (normal)</option><option value="coarse">Coarse</option></select></div>
+          <p class="hint">Allen cap screw to ISO 4762. Countersunk Allen screw to ISO 10642, 90°.</p>
+        </div>
+        <div>
+          <div class="dro" aria-live="polite"><div class="dro-grid">
+            <div class="dro-cell"><div class="k">TAP DRILL</div><div class="v" id="o-tap">{start.tap}<small> mm</small></div></div>
+            <div class="dro-cell"><div class="k">CLEARANCE HOLE</div><div class="v" id="o-clear">{start.medium}<small> mm</small></div></div>
+            <div class="dro-cell"><div class="k">COUNTERBORE</div><div class="v" id="o-cb" data-long>{start.cb} × {counterboreDepth(start.d)}<small> deep</small></div></div>
+            <div class="dro-cell"><div class="k">COUNTERSINK</div><div class="v" id="o-csk">{start.csk}<small> mm</small></div></div>
+          </div></div>
+          <p class="note" id="o-note">Head Ø{start.head} mm. Dowel of the same size: H7 hole, +0.015 / 0 mm.</p>
+          <div class="acts"><a class="tbtn" id="sim" href={simUrl(start)} style="text-decoration:none">See it drilled in 3D</a></div>
+        </div>
+      </div>
+
+      <div class="calc-more">
+        <h2>Metric tap drill size chart, coarse thread</h2>
+        <p>All sizes in millimetres. A dash means we could not confirm the figure against two sources, so check the standard for that one.</p>
+        <p class="swipe">Swipe the chart sideways for more columns.</p>
+        <div class="chart" tabindex="0" role="region" aria-label="Metric tap drill size chart"><table id="chart">
+          <thead><tr><th>Thread</th><th>Pitch</th><th>Tap drill</th><th>Clearance, fine</th><th>Clearance, medium</th><th>Clearance, coarse</th><th>Screw head Ø</th><th>Counterbore Ø × depth</th><th>Countersink Ø</th></tr></thead>
+          <tbody>{THREADS.map((t) => <tr data-s={t.s} class:list={{ on: t === start }}><td>{t.s}</td><td>{t.p}</td><td>{t.tap}</td><td>{t.fine}</td><td>{t.medium}</td><td>{t.coarse}</td><td>{t.head}</td><td>{t.cb ? `${t.cb} × ${counterboreDepth(t.d)}` : '—'}</td><td>{dash(t.csk)}</td></tr>)}</tbody>
+        </table></div>
+        <p>Tapping drills to ISO 2306, clearance holes to ISO 273, counterbores to DIN 974-1 series 1. The counterbore depth sinks an Allen head just below the face; go deeper if you use a washer.</p>
+
+        <h2>Fine pitch tap drill chart</h2>
+        <div class="chart"><table>
+          <thead><tr><th>Thread</th><th>Pitch, mm</th><th>Tap drill, mm</th></tr></thead>
+          <tbody>{FINE.map(([s, p, tap]) => <tr><td>{s} × {p}</td><td>{p}</td><td>{tap}</td></tr>)}</tbody>
+        </table></div>
+
+        <h2>How to work out a tap drill size</h2>
+        <p class="formula">Tap drill = thread diameter − pitch</p>
+        <p>For M12 × 1.75 that is 12 − 1.75 = 10.25 mm, and the standard drill is 10.2. This leaves about 75 to 80% of a full thread, which is enough for normal use and much kinder to the tap than a smaller hole.</p>
+
+        <h2>H7 tolerance chart, with dowel and shaft fits</h2>
+        <p>Upper and lower limits in microns (1 µm = 0.001 mm) to ISO 286. H7 is the hole. An m6 dowel is held firmly in it, h6 and g6 shafts slide, and p6 is a press fit.</p>
+        <p class="swipe">Swipe the chart sideways for more columns.</p>
+        <div class="chart" tabindex="0" role="region" aria-label="H7 tolerance and fits chart"><table>
+          <thead><tr><th>Diameter, mm</th><th>H7 hole</th><th>g6</th><th>h6</th><th>m6</th><th>p6</th></tr></thead>
+          <tbody>{FITS.map((f) => <tr><td>{f.over ? `Over ${f.over} to ${f.to}` : `Up to ${f.to}`}</td><td>{um(f.H7)}</td><td>{um(f.g6)}</td><td>{um(f.h6)}</td><td>{um(f.m6)}</td><td>{um(f.p6)}</td></tr>)}</tbody>
+        </table></div>
+        <p>Drilling holes on a circle? The <a href="/pcd-calculator/">PCD hole calculator</a> gives you the coordinates, with DXF and G-code. For where dowels go and why, read <a href="/insights/fixture-mistakes/">five common fixture design mistakes</a>.</p>
+
+        <ToolTail faq={faq} current={PATH} />
+      </div>
+    </div>
+
+    <section class="cta"><div class="wrap">
+      <h2>Need the fixture, not just the hole sizes?</h2>
+      <p>We design and build jigs, fixtures, gauges and press tools in Padi, Chennai. Send a drawing and we will tell you how we would hold and locate it.</p>
+      <div class="band-acts"><a class="btn-p" href="/#contact">Send your drawing</a><a class="btn-o" href="/capabilities/jig-fixtures/">Jigs and fixtures</a></div>
+    </div></section>
+  </main>
+  <script>import '../scripts/drill.js';</script>
+</Page>

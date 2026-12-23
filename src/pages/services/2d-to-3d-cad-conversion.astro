@@ -5,6 +5,7 @@
    send, faq — which has nowhere to put pricing, a trial offer or a form.
    Capabilities are what JMC manufactures; services are what it does for a
    customer remotely. */
+import { TOOLS } from '../../data/tools.js';
 import Page from '../../layouts/Page.astro';
 import '../../styles/service.css';
 
@@ -377,9 +378,7 @@ const faqLd = {
         <div class="panel">
           <h3>Free engineering tools</h3>
           <ul class="ticks">
-            <li><a href="/pcd-calculator/">PCD hole calculator</a></li>
-            <li><a href="/drill-calculator.html">Drill &amp; tolerance calculator</a></li>
-            <li><a href="/weight-calculator.html">Material weight calculator</a></li>
+            {TOOLS.map((t) => <li><a href={t.href}>{t.name}</a></li>)}
           </ul>
         </div>
       </aside>

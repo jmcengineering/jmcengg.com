@@ -31,8 +31,9 @@ const STATIC = [
   ...(hasWorkPage ? [{ path: WORK_PATH, changefreq: 'monthly', priority: '0.8', lastmod: '2026-12-23' }] : []),
   { path: '/services/2d-to-3d-cad-conversion/', changefreq: 'monthly', priority: '0.9', lastmod: '2026-10-13' },
   { path: '/pcd-calculator/', changefreq: 'monthly', priority: '0.8', lastmod: '2026-09-15' },
-  { path: '/drill-calculator.html', changefreq: 'monthly', priority: '0.8', lastmod: '2026-09-15' },
-  { path: '/weight-calculator.html', changefreq: 'monthly', priority: '0.8', lastmod: '2026-09-15' },
+  { path: '/press-tonnage-calculator/', changefreq: 'monthly', priority: '0.8', lastmod: '2026-12-23' },
+  { path: '/drill-calculator/', changefreq: 'monthly', priority: '0.8', lastmod: '2026-12-23' },
+  { path: '/metal-weight-calculator/', changefreq: 'monthly', priority: '0.8', lastmod: '2026-12-23' },
   { path: '/privacy-policy.html', changefreq: 'yearly', priority: '0.3', lastmod: '2026-09-17' },
   { path: '/terms.html', changefreq: 'yearly', priority: '0.3', lastmod: '2026-09-15' },
 ];

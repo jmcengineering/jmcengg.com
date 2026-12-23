@@ -109,7 +109,7 @@ body{font-family:'Inter',sans-serif;background:var(--ink);color:var(--text);over
 
 <div class="top-bar">
   <div class="size-badge"><div class="dot"></div><div><span id="sizeTitle">M10</span><span class="sub" id="sizeSub"></span></div></div>
-  <a href="drill-calculator.html" class="back-btn">&larr; Back to Drill Chart</a>
+  <a href="/drill-calculator/" class="back-btn">&larr; Back to Drill Chart</a>
 </div>
 
 <div class="phase-label" id="phaseLabel">INITIALIZING</div>
@@ -205,10 +205,10 @@ const P = {
   size : q.get('size') || 'M10',
   tap  : parseFloat(q.get('tap'))   || 8.5,   // tap drill Ø mm
   pitch: parseFloat(q.get('pitch')) || 1.5,   // thread pitch mm
-  cl   : parseFloat(q.get('cl'))    || 10.5,  // clearance drill Ø mm
-  cb   : parseFloat(q.get('cb'))    || 16.0,  // counterbore Ø mm
-  cbd  : parseFloat(q.get('cbd'))   || 10.0,  // counterbore depth mm
-  csk  : parseFloat(q.get('csk'))   || 18.5,  // countersink Ø mm
+  cl   : parseFloat(q.get('cl'))    || 11.0,  // clearance drill Ø mm
+  cb   : parseFloat(q.get('cb'))    || 18.0,  // counterbore Ø mm
+  cbd  : parseFloat(q.get('cbd'))   || 10.6,  // counterbore depth mm
+  csk  : parseFloat(q.get('csk'))   || 22.4,  // countersink Ø mm
 };
 P.major = P.tap + P.pitch;                            // thread major Ø (M-size)
 const PLATE = {};

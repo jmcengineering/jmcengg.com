@@ -1,0 +1,123 @@
+---
+import Page from '../layouts/Page.astro';
+import ToolTail from '../components/ToolTail.astro';
+import '../styles/pcd.css';
+import '../styles/calc.css';
+import { METALS, SHAPES, kgPerMetre, weightKg } from '../lib/metals.js';
+import { toolLd, faqLd } from '../data/tools.js';
+
+const PATH = '/metal-weight-calculator/';
+const MS = 7850;
+const BARS = [6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 30, 32, 36, 40, 45, 50, 56, 60, 63, 65, 70, 75, 80, 90, 100, 110, 120, 125, 140, 150, 160, 180, 200];
+const PLATES = [0.5, 0.8, 1, 1.2, 1.6, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 16, 20, 25, 32, 40, 50, 63, 75, 100];
+const n = (v, d = 2) => (v >= 100 ? v.toFixed(1) : v.toFixed(d));
+
+const faq = [
+  { q: 'How do you calculate the weight of an MS round bar?', a: 'Square the diameter in millimetres and divide by 162. That gives kilograms per metre for mild steel. A 20 mm bar is 20 × 20 ÷ 162 = 2.47 kg per metre. The same rule in decimal form is diameter squared × 0.00617.' },
+  { q: 'How do you calculate the weight of an MS plate?', a: 'Multiply length × width × thickness in metres by 7850. A quicker way: every 1 mm of thickness weighs 7.85 kg per square metre. A 2000 × 1000 × 10 mm plate is 2 square metres × 10 × 7.85 = 157 kg.' },
+  { q: 'What is the difference in weight between mild steel and SS 304?', a: 'SS 304 is about 1% heavier: 7930 kg per cubic metre against 7850 for mild steel. Aluminium is about a third of the weight of steel, at 2700.' },
+  { q: 'Why does the supplier’s weight differ from the calculated weight?', a: 'This is theoretical weight, from nominal sizes. Rolled bar and plate have a thickness and diameter tolerance, so the weighbridge figure is normally a few percent either side. Cutting allowance and kerf are not included either, so add them to your length before you order.' },
+];
+---
+<Page
+  title="Metal Weight Calculator | MS Round Bar, Plate, Pipe in Kg"
+  description="Free metal weight calculator for MS, SS, aluminium, brass and tool steel. Round, square, flat and hex bar, plate and pipe in kg, with weight charts and cost."
+  crumbs={[{ label: 'Home', href: '/' }, { label: 'Metal Weight Calculator', href: PATH }]}
+  jsonld={[toolLd(PATH, 'Metal Weight Calculator', 'Weight and cost of steel and metal bar, plate and pipe.'), faqLd(faq)]}
+>
+  <main>
+    <header class="band"><div class="band-in">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>Metal Weight Calculator</span></nav>
+      <h1>Metal weight calculator</h1>
+      <p class="lede">Weight in kg of steel, stainless, aluminium and brass: round, square, flat and hex bar, plate, sheet and pipe. Add your rate for the cost, or build a cut list for a whole job.</p>
+    </div></header>
+
+    <div class="tool">
+      <div class="tool-grid">
+        <form class="tp" id="calc" novalidate>
+          <h2>Material and size</h2>
+          <fieldset class="shape-pick" aria-label="Shape">
+            {Object.entries(SHAPES).map(([id, s], i) => <label><input type="radio" name="shape" value={id} checked={i === 0} />{s.name}</label>)}
+          </fieldset>
+          <div class="fld"><label for="metal">Metal</label>
+            <select id="metal">{METALS.map((m) => <option value={m.id}>{m.name} · {m.density} kg/m³</option>)}</select></div>
+          <div class="r2" id="dims"></div>
+          <div class="r2">
+            <div class="fld"><label for="len">Length, mm</label><input id="len" type="number" inputmode="decimal" min="0" step="any" value="1000" /></div>
+            <div class="fld"><label for="qty">Pieces</label><input id="qty" type="number" inputmode="numeric" min="1" step="1" value="1" /></div>
+          </div>
+          <div class="fld"><label for="rate">Rate, ₹ per kg <span class="opt">(optional)</span></label><input id="rate" type="number" inputmode="decimal" min="0" step="any" /></div>
+        </form>
+
+        <div>
+          <div class="dro" aria-live="polite"><div class="dro-grid">
+            <div class="dro-cell"><div class="k">ONE PIECE</div><div class="v" id="o-one">3.853<small> kg</small></div></div>
+            <div class="dro-cell"><div class="k">TOTAL</div><div class="v" id="o-all">3.853<small> kg</small></div></div>
+            <div class="dro-cell"><div class="k">PER METRE</div><div class="v" id="o-m">3.853<small> kg</small></div></div>
+            <div class="dro-cell"><div class="k">COST</div><div class="v" id="o-cost">—</div></div>
+          </div></div>
+          <p class="note warn" id="bad" hidden>Enter a size greater than zero in every box. For pipe, the wall cannot be more than half the outside diameter.</p>
+          <button class="tbtn" id="add" type="button">Add to cut list</button>
+
+          <div id="list" hidden style="margin-top:20px">
+            <div class="chart"><table>
+              <caption>Cut list</caption>
+              <thead><tr><th>Item</th><th>Pieces</th><th>Weight, kg</th><th>Cost, ₹</th><th><span class="opt">Remove</span></th></tr></thead>
+              <tbody></tbody>
+              <tfoot><tr><th>Total</th><td id="t-qty"></td><td id="t-kg"></td><td id="t-cost"></td><td></td></tr></tfoot>
+            </table></div>
+            <div class="list-foot"><button class="tbtn ghost" id="csv" type="button">Download CSV for Excel</button><button class="tbtn ghost" id="clear" type="button">Clear list</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-more">
+        <h2>MS round, square and hex bar weight chart</h2>
+        <p>Theoretical weight in kg per metre for mild steel, EN8 and EN24, at 7850 kg/m³. For hex bar the size is across flats.</p>
+        <div class="chart"><table>
+          <caption>Bar weight, kg per metre</caption>
+          <thead><tr><th>Size, mm</th><th>Round bar</th><th>Square bar</th><th>Hex bar</th></tr></thead>
+          <tbody>{BARS.map((d) => <tr><td>{d}</td><td>{n(kgPerMetre('round', { d }, MS), 3)}</td><td>{n(kgPerMetre('square', { a: d }, MS), 3)}</td><td>{n(kgPerMetre('hex', { f: d }, MS), 3)}</td></tr>)}</tbody>
+        </table></div>
+
+        <h2>MS plate and sheet weight chart</h2>
+        <p>Weight per square metre, and for one full sheet in the two common stock sizes.</p>
+        <div class="chart"><table>
+          <caption>MS plate weight, kg</caption>
+          <thead><tr><th>Thickness, mm</th><th>Per m²</th><th>1250 × 2500 mm</th><th>1500 × 3000 mm</th></tr></thead>
+          <tbody>{PLATES.map((t) => <tr><td>{t}</td><td>{n(weightKg('plate', { w: 1000, t }, 1000, MS))}</td><td>{n(weightKg('plate', { w: 1250, t }, 2500, MS))}</td><td>{n(weightKg('plate', { w: 1500, t }, 3000, MS))}</td></tr>)}</tbody>
+        </table></div>
+
+        <h2>Steel weight formulas</h2>
+        <p>Sizes in millimetres, answer in kilograms per metre of length, for mild steel.</p>
+        <div class="chart"><table>
+          <thead><tr><th>Shape</th><th class="txt">Formula</th><th class="txt">Example</th></tr></thead>
+          <tbody>
+            <tr><td>Round bar</td><td class="txt">D² × 0.00617, or D² ÷ 162</td><td class="txt">50 mm: 15.41 kg/m</td></tr>
+            <tr><td>Square bar</td><td class="txt">A² × 0.00785</td><td class="txt">50 mm: 19.63 kg/m</td></tr>
+            <tr><td>Hex bar</td><td class="txt">AF² × 0.0068</td><td class="txt">50 mm: 17.00 kg/m</td></tr>
+            <tr><td>Flat, plate</td><td class="txt">W × T × 0.00785</td><td class="txt">50 × 10: 3.93 kg/m</td></tr>
+            <tr><td>Pipe</td><td class="txt">(OD − T) × T × 0.02466</td><td class="txt">48.3 × 3.2: 3.56 kg/m</td></tr>
+          </tbody>
+        </table></div>
+        <p>For another metal, multiply the mild steel weight by its density and divide by 7850.</p>
+
+        <h2>Metal density chart</h2>
+        <div class="chart"><table>
+          <thead><tr><th>Metal</th><th>Density, kg/m³</th><th>Against MS</th><th class="txt">Grade</th></tr></thead>
+          <tbody>{METALS.map((m) => <tr><td>{m.name}</td><td>{m.density}</td><td>{(m.density / MS).toFixed(2)}×</td><td class="txt">{m.grade}</td></tr>)}</tbody>
+        </table></div>
+        <p>Costing a sheet-metal part? The <a href="/press-tonnage-calculator/">press tonnage calculator</a> takes the same thickness and tells you what press the blank needs.</p>
+
+        <ToolTail faq={faq} current={PATH} />
+      </div>
+    </div>
+
+    <section class="cta"><div class="wrap">
+      <h2>Buying steel for a tool or a fixture?</h2>
+      <p>We design and build press tools, jigs, fixtures and gauges in Padi, Chennai. Send the component drawing and we will review it before you commit to material.</p>
+      <div class="band-acts"><a class="btn-p" href="/#contact">Send your drawing</a><a class="btn-o" href="/capabilities/">What we build</a></div>
+    </div></section>
+  </main>
+  <script>import '../scripts/weight.js';</script>
+</Page>

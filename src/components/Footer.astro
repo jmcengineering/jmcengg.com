@@ -9,6 +9,7 @@
  * links would be clutter, not internal linking.
  */
 import { worksHref } from '../data/gallery.js';
+import { TOOLS } from '../data/tools.js';
 
 const { home = false } = Astro.props;
 const A = home ? '' : '/';
@@ -39,9 +40,7 @@ const A = home ? '' : '/';
     <nav class="f-col" aria-label="Engineering resources">
       <h4>Resources</h4>
       <ul>
-        <li><a href="/drill-calculator.html">Drill &amp; Tolerance Calculator</a></li>
-        <li><a href="/pcd-calculator/">PCD Hole Calculator</a></li>
-        <li><a href="/weight-calculator.html">Material Weight Calculator</a></li>
+        {TOOLS.map((t) => <li><a href={t.href}>{t.name}</a></li>)}
         <li><a href="/insights/progressive-dies/">Progressive Die Design</a></li>
         <li><a href="/insights/fixture-mistakes/">Fixture Design Mistakes</a></li>
         <li><a href="/privacy-policy.html">Privacy Policy</a></li>

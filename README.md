@@ -21,7 +21,7 @@ src/
   scripts/        chrome.js (shared) · home.js · pcd.js
   styles/         base.css (shared) · home.css · site.css · pcd.css
 public/           copied to the output untouched
-  *-calculator.html, blog-*.html, privacy-policy.html, terms.html, …
+  drill-simulation.html, privacy-policy.html, terms.html, …
 scripts/          check-placeholders.sh — build gate
 dist/             build output (gitignored)
 ```
@@ -33,8 +33,13 @@ markup. The markup itself was moved, not rewritten — page height, section list
 nav targets, form action and element counts are byte-identical to the version
 that was live before the move, at both 1280px and 390px.
 
-The calculators, blog posts and legal pages are still hand-written HTML in
+The legal pages and the 3D drilling simulation are still hand-written HTML in
 `public/`, and that is fine: nothing is duplicated between them.
+
+The weight, drill and press tonnage calculators are Astro pages. Their maths and
+data are in `src/lib/`, used both to print the charts at build time and to run
+the calculator in the browser, and tested by `npm run test:calc`. The list of
+calculators shown around the site is `src/data/tools.js`.
 
 **Nothing is duplicated any more.** The nav, footer and floating buttons are
 components in `src/components/`, their styling is in `base.css` and their

@@ -90,7 +90,8 @@ HOW TO WRITE:
   /capabilities/plastic-moulds/, /capabilities/gauges/,
   /capabilities/special-purpose-machines/,
   /capabilities/forming-tools/, /capabilities/precision-machining/,
-  /pcd-calculator/, /drill-calculator.html, /weight-calculator.html
+  /pcd-calculator/, /drill-calculator/, /metal-weight-calculator/,
+  /press-tonnage-calculator/
 - End with one short paragraph on what the reader should do about it. Not a
   sales pitch — a next step.
 
